@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Helper Search</title>
+  <style>
+    body{
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+      text-align: center;
+    }
+    .mani{
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .mani input{
+      padding:8px 10px;
+      width: 200px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .mani button{
+      padding: 8px 18px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .mani button:hover{
+      background-color: #1e40af;
+    }
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+    }
+    h2{
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Search Helper</h2>
+<div class="mani">
+<input type="text" id="service" placeholder="Service (e.g plumber)">
+<input type="text" id="location" placeholder="Location (e.g tekkali)">
+<button onclick="search()">Search</button>
+</div>
+<table id="resultTable">
+  <thead>
+    <tr>
+     
+      <th>Name</th>
+      <th>Age</th>
+      <th>Service</th>
+      <th>Location</th>
+      <th>Phone</th>
+      <th>Gender</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+function search() {
+  const service = document.getElementById("service").value;
+  const location = document.getElementById("location").value;
+
+  const url = "https://script.google.com/macros/s/AKfycbx9jAIHVa-gHKyVK2H99ZyXs_wBT51cV4s9OjQ5YS2Thza2Iwp7SOSJaxLr349U-U89Gg/exec"
+            + "?service=" + encodeURIComponent(service)
+            + "&location=" + encodeURIComponent(location);
+
+  fetch(url)
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.querySelector("#resultTable tbody");
+      tbody.innerHTML = "";
+
+      if (data.length <= 1) {
+        tbody.innerHTML = "<tr><td colspan='7'>No data found</td></tr>";
+        return;
+      }
+
+      for (let i = 1; i < data.length; i++) {
+        const row = data[i];
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+          
+          <td>${row[1]}</td>
+          <td>${row[2]}</td>
+          <td>${row[3]}</td>
+          <td>${row[4]}</td>
+          <td>${row[5]}</td>
+          <td>${row[6]}</td>
+        `;
+
+        tbody.appendChild(tr);
+      }
+    })
+    .catch(err => alert("Error fetching data"));
+}
+</script>
+
+</body>
+</html>
